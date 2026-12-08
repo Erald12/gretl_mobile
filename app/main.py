@@ -10,6 +10,7 @@ __version__ = "0.1.0"
 
 SCREENS = (  # (tab title, module, class)
     ("Data", "ui.screens.data_screen", "DataScreen"),
+    ("Entry", "ui.screens.entry_screen", "EntryScreen"),
     ("Model", "ui.screens.model_screen", "ModelScreen"),
     ("Forecast", "ui.screens.forecast_screen", "ForecastScreen"),
     ("Script", "ui.screens.script_screen", "ScriptScreen"),
@@ -118,11 +119,11 @@ class GretlMobileApp(BaseApp):
             from ui import theme
 
             manager = ScreenManager(transition=SlideTransition(duration=0.22))
-            tabs = ResponsiveGrid(max_cols=4, min_col_width=76, padding=dp(8))
+            tabs = ResponsiveGrid(max_cols=5, min_col_width=60, padding=dp(8))
             for title, module_name, class_name in SCREENS:
                 manager.add_widget(self.load_screen(title, module_name, class_name))
                 button = Chip(text=title, group="nav", allow_no_selection=False,
-                              size_hint_y=None, height=dp(52), font_size="14sp",
+                              size_hint_y=None, height=dp(52), font_size="12sp",
                               state="down" if title == SCREENS[0][0] else "normal")
                 button.bind(on_release=lambda _, name=title: self.go(manager, name))
                 tabs.add_widget(button)
