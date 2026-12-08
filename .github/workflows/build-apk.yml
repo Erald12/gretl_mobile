@@ -41,7 +41,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf automake \
-            libtool libltdl-dev pkg-config cmake ninja-build gettext \
+            libtool libltdl-dev pkg-config cmake ninja-build gettext autopoint \
             zlib1g-dev libncurses-dev libffi-dev libssl-dev
           echo "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64" >> "$GITHUB_ENV"
 
